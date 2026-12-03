@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <!-- ================================================================
+       მეტა ინფორმაცია
+       ================================================================ -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TN ატელიე — ტანსაცმლის კერვა, შეკეთება, გადაკეთება</title>
+  <meta name="description" content="TN ატელიე — ტანსაცმლის კერვა, შეკეთება და გადაკეთება. ფარდები, სუფრები, კიტელები, სამედიცინო ფორმები, ცხოველების ტანსაცმელი. ☎ 555 17 11 12">
+
+  <!-- ================================================================
+       იკონა, შრიფტები, სტილები
+       ================================================================ -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e6e5e8' stroke='%233a3a40' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%233a3a40'%3ETN%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;500;600&family=Noto+Serif+Georgian:wght@400;500;600&family=Cormorant+Garamond:wght@500;600&display=swap">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================================================================
+       ჰედერი / ნავიგაცია
+       ================================================================ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+
+      <a href="#top" class="brand">
+        <span class="brand__mark">TN</span>
+        <span class="brand__text">ატელიე</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="მენიუ" aria-expanded="false" aria-controls="menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="menu">
+        <a href="#services" class="menu__link">სერვისები</a>
+        <a href="#prices"   class="menu__link">ფასები</a>
+        <a href="#gallery"  class="menu__link">გალერეა</a>
+        <a href="#reviews"  class="menu__link">შეფასებები</a>
+        <a href="#location" class="menu__link">მისამართი</a>
+        <a href="tel:+995555171112" class="btn btn--small">დარეკვა</a>
+      </nav>
+
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ================================================================
+         1. მთავარი (Hero)
+         ================================================================ -->
+    <section class="hero" id="top">
+      <div class="hero__pattern" aria-hidden="true"></div>
+
+      <div class="container hero__inner">
+
+        <!-- ტექსტი -->
+        <div class="hero__text reveal">
+          <a href="#reviews" class="rating-badge">
+            <span class="stars">★★★★★</span>
+            <strong>5,0</strong> · Google-ის შეფასება
+          </a>
+
+          <p class="eyebrow">ინდივიდუალური კერვა · თბილისი</p>
+
+          <h1>ტანსაცმლის კერვა,<br><em>შეკეთება</em> და გადაკეთება</h1>
+
+          <p class="lead">
+            TN ატელიეში თქვენი ტანსაცმელი იღებს ახალ სიცოცხლეს. ვაკეთებთ ყველაფერს,
+            დაწყებული შარვლის დამოკლებიდან, დამთავრებული ფარდებითა და სამუშაო ფორმებით.
+            ყურადღებით, ხარისხიანად და დროზე.
+          </p>
+
+          <div class="hero__actions">
+            <a href="tel:+995555171112" class="btn">☎ 555 17 11 12</a>
+            <a href="#prices" class="btn btn--ghost">ფასების ნახვა</a>
+          </div>
+        </div>
+
+        <!-- TN ლოგო (სტიკერის მიხედვით) -->
+        <div class="hero__seal reveal">
+          <svg class="seal" viewBox="0 0 400 400" role="img" aria-label="TN ატელიეს ლოგო">
+            <defs>
+              <!-- ზედა რკალი: ტექსტი წრის გარე ზოლში -->
+              <path id="sealArcTop" d="M 101,299 A 140,140 0 1 1 299,299" />
+              <!-- ქვედა რკალი: ტელეფონის ნომერი -->
+              <path id="sealArcBottom" d="M 37,200 A 163,163 0 0 0 363,200" />
+            </defs>
+
+            <circle class="seal__bg"   cx="200" cy="200" r="190" />
+            <circle class="seal__ring" cx="200" cy="200" r="178" />
+            <circle class="seal__ring" cx="200" cy="200" r="112" />
+
+            <text class="seal__arc">
+              <textPath href="#sealArcTop" startOffset="50%" text-anchor="middle">ტანსაცმლის კერვა, შეკეთება, გადაკეთება</textPath>
+            </text>
+
+            <text class="seal__arc seal__phone">
+              <textPath href="#sealArcBottom" startOffset="50%" text-anchor="middle">555 17 11 12</textPath>
+            </text>
+
+            <text class="seal__monogram" x="200" y="232" text-anchor="middle">TN</text>
+          </svg>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         2. სერვისები
+         ================================================================ -->
+    <section class="section" id="services">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">რას ვკერავთ</p>
+          <h2>ჩვენი სერვისები</h2>
+        </div>
+
+        <div class="services__grid">
+
+          <!-- შეკეთება და გადაკეთება -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><path d="M17 6l-9 6 4 8 4-2v24h16V18l4 2 4-8-9-6c-1 3-4 5-7 5s-6-2-7-5z"/></svg>
+            </div>
+            <h3>შეკეთება და გადაკეთება</h3>
+            <p>ტანსაცმლის შეკეთება, ზომაზე მორგება და გადაკეთება.</p>
+          </article>
+
+          <!-- ფარდა, სუფრა, რანერი -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><path d="M6 6h36M10 6v34M38 6v34M10 6c4 10 4 22 0 34M38 6c-4 10-4 22 0 34M18 6c2 12 2 22 0 34M30 6c-2 12-2 22 0 34"/></svg>
+            </div>
+            <h3>ფარდა, სუფრა, რანერი</h3>
+            <p>ფარდების, სუფრებისა და რანერების კერვა სასურველ ზომაზე.</p>
+          </article>
+
+          <!-- კიტელი, წინსაფარი -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><path d="M14 12c0-5 4-8 10-8s10 3 10 8c3 0 5 2 5 5s-2 5-5 5H14c-3 0-5-2-5-5s2-5 5-5zM15 22v6h18v-6M15 32h18v10H15z"/></svg>
+            </div>
+            <h3>მზარეულის კიტელი, წინსაფარი</h3>
+            <p>კიტელები და წინსაფრები, სხვადასხვა მოდელი.</p>
+          </article>
+
+          <!-- სამედიცინო ფორმა -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="6"/><path d="M24 15v18M15 24h18"/></svg>
+            </div>
+            <h3>სამედიცინო ფორმა</h3>
+            <p>სამედიცინო პერსონალის ფორმების კერვა.</p>
+          </article>
+
+          <!-- ცხოველების ტანსაცმელი -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><circle cx="14" cy="18" r="4"/><circle cx="34" cy="18" r="4"/><circle cx="20" cy="9" r="3.5"/><circle cx="28" cy="9" r="3.5"/><path d="M24 22c-6 0-11 7-11 12 0 4 4 6 7 5 2-1 6-1 8 0 3 1 7-1 7-5 0-5-5-12-11-12z"/></svg>
+            </div>
+            <h3>ძაღლებისა და ფისოების ტანსაცმელი</h3>
+            <p>თბილი და კომფორტული ტანსაცმელი თქვენი ოთხფეხა მეგობრებისთვის.</p>
+          </article>
+
+          <!-- დაუთოება -->
+          <article class="card reveal">
+            <div class="icon-circle">
+              <svg viewBox="0 0 48 48"><path d="M6 34h36c0-10-7-18-18-18h-4c-3 0-5 2-5 5v3M6 34l2 6h32l2-6M20 16v-6h10"/></svg>
+            </div>
+            <h3>დაუთოება</h3>
+            <p>ტანსაცმლის პროფესიონალური დაუთოება.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         3. ფასები
+         ================================================================ -->
+    <section class="section section--tint" id="prices">
+      <div class="container container--narrow">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">ფასები</p>
+          <h2>პოპულარული მომსახურება</h2>
+          <p class="muted">ფასი დამოკიდებულია ქსოვილსა და სამუშაოს სირთულეზე.</p>
+        </div>
+
+        <ul class="price-list reveal">
+          <li class="price-list__item">
+            <span class="price-list__name">შარვლის სიგრძის დამოკლება</span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">10–15 ₾</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">შარვლის ტოტის დავიწროება + სიგრძის დამოკლება</span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">15–20 ₾</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">ელვის შეცვლა <small>შარვალზე, ჯინსზე, კაბაზე</small></span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">15 ₾</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">ელვის შეცვლა ქურთუკზე</span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">30 ₾</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">წელის დაპატარავება <small>შარვალზე, ქვედაბოლოზე, ჯინსზე</small></span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">15–20 ₾</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">კაბის გადაკეთება</span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">30 ₾-დან</span>
+          </li>
+          <li class="price-list__item">
+            <span class="price-list__name">სიგრძის ან სახელოს დამოკლება <small>მანტო, პალტო, პიჯაკი</small></span>
+            <span class="price-list__dots"></span>
+            <span class="price-list__price">25–40 ₾</span>
+          </li>
+        </ul>
+
+        <p class="price-note reveal">
+          სხვა მომსახურების ფასის გასაგებად დაგვიკავშირდით:
+          <a href="tel:+995555171112">555 17 11 12</a>
+        </p>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         4. გალერეა  (ფოტოები: Unsplash, უფასო ლიცენზია)
+         ================================================================ -->
+    <section class="section" id="gallery">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">ატელიე</p>
+          <h2>სიზუსტე ყოველ ნაკერში</h2>
+        </div>
+
+        <div class="gallery">
+          <figure class="gallery__item gallery__item--tall reveal">
+            <img src="https://images.unsplash.com/photo-1626784579980-db39c1a13aa9?w=900&q=75&auto=format&fit=crop" alt="საკერავ მანქანასთან მუშაობა" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1578353022142-09264fd64295?w=900&q=75&auto=format&fit=crop" alt="ძაფები და მაკრატელი" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1568288796918-03e7d93306bd?w=900&q=75&auto=format&fit=crop" alt="ხელით კერვა" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1457972657980-4c9fddebec8d?w=900&q=75&auto=format&fit=crop" alt="ქსოვილის დამაგრება ქინძისთავით" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal">
+            <img src="https://images.unsplash.com/photo-1630930678172-63343537a00a?w=900&q=75&auto=format&fit=crop" alt="კერვის პროცესი" loading="lazy">
+          </figure>
+          <figure class="gallery__item gallery__item--wide reveal">
+            <img src="https://images.unsplash.com/photo-1497997092403-f091fcf5b6c4?w=1200&q=75&auto=format&fit=crop" alt="საკერავი მანქანის ტერფი" loading="lazy">
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         5. შეფასებები  (წყარო: Google Maps, ტექსტი უცვლელად)
+         ================================================================ -->
+    <section class="section section--tint" id="reviews">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">შეფასებები</p>
+          <h2>რას ამბობენ მომხმარებლები</h2>
+
+          <div class="rating-summary">
+            <span class="rating-summary__score">5,0</span>
+            <div>
+              <span class="stars stars--large">★★★★★</span>
+              <span class="muted-sm">4 შეფასება Google-ზე</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="reviews__grid">
+
+          <article class="review reveal">
+            <span class="review__quote-mark" aria-hidden="true">“</span>
+            <span class="stars">★★★★★</span>
+            <p class="review__text">საუკეთესო ხარისხი, საუკეთესო მომსახურება 💜💫</p>
+            <footer class="review__author">
+              <span class="review__avatar">N</span>
+              <span>Nona Alxazishvili</span>
+            </footer>
+          </article>
+
+          <article class="review reveal">
+            <span class="review__quote-mark" aria-hidden="true">“</span>
+            <span class="stars">★★★★★</span>
+            <p class="review__text">საუკეთესო მომსახურეობა 👌</p>
+            <footer class="review__author">
+              <span class="review__avatar">X</span>
+              <span>Xatuna Tsereteli</span>
+            </footer>
+          </article>
+
+          <article class="review reveal">
+            <span class="review__quote-mark" aria-hidden="true">“</span>
+            <span class="stars">★★★★★</span>
+            <p class="review__text">საუკეთესოაა!!!</p>
+            <footer class="review__author">
+              <span class="review__avatar">N</span>
+              <span>nuca muktiashvili</span>
+            </footer>
+          </article>
+
+          <article class="review reveal">
+            <span class="review__quote-mark" aria-hidden="true">“</span>
+            <span class="stars">★★★★★</span>
+            <p class="review__text review__text--empty">5 ვარსკვლავით შეფასება</p>
+            <footer class="review__author">
+              <span class="review__avatar">S</span>
+              <span>Salome Xaz <small>Local Guide</small></span>
+            </footer>
+          </article>
+
+        </div>
+
+        <div class="reviews__actions reveal">
+          <a class="btn btn--ghost" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/place/TN+ატელიე/@41.7289784,44.7697906,17z/data=!4m8!3m7!1s0x404473c16a6b805f:0xe99da31a104d6c79!8m2!3d41.7289784!4d44.7697906!9m1!1b1!16s%2Fg%2F11ypw9l_c5">
+            ყველა შეფასება Google-ზე ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         6. როგორ ვმუშაობთ
+         ================================================================ -->
+    <section class="section" id="how">
+      <div class="container">
+
+        <div class="section-head reveal">
+          <p class="eyebrow">მარტივად</p>
+          <h2>როგორ ვმუშაობთ</h2>
+        </div>
+
+        <ol class="steps">
+          <li class="steps__item reveal">
+            <span class="steps__number">01</span>
+            <h3>დაგვირეკეთ</h3>
+            <p>მოგვიყევით, რა გჭირდებათ, და შევთანხმდეთ დროზე.</p>
+          </li>
+          <li class="steps__item reveal">
+            <span class="steps__number">02</span>
+            <h3>მოიტანეთ ნივთი</h3>
+            <p>ავიღებთ ზომებს, შევარჩევთ გადაწყვეტას და გეტყვით ფასს.</p>
+          </li>
+          <li class="steps__item reveal">
+            <span class="steps__number">03</span>
+            <h3>წაიღეთ მზა</h3>
+            <p>შეთანხმებულ დროს თქვენი ნივთი მზად იქნება.</p>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         7. კონტაქტი
+         ================================================================ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner reveal">
+
+        <p class="eyebrow eyebrow--light">კონტაქტი</p>
+        <h2>დაგვიკავშირდით</h2>
+
+        <a href="tel:+995555171112" class="contact__phone">555 17 11 12</a>
+
+        <div class="contact__actions">
+          <a href="tel:+995555171112" class="btn btn--gold">დარეკვა</a>
+          <a href="https://wa.me/995555171112" class="btn btn--ghost-light" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="viber://chat?number=%2B995555171112" class="btn btn--ghost-light">Viber</a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ================================================================
+         8. მისამართი და რუკა
+         ================================================================ -->
+    <section class="section" id="location">
+      <div class="container location">
+
+        <!-- ინფორმაცია -->
+        <div class="location__info reveal">
+          <p class="eyebrow">სად ვართ</p>
+          <h2>გვესტუმრეთ</h2>
+
+          <ul class="info-list">
+            <li class="info-list__item">
+              <span class="icon-circle icon-circle--small">
+                <svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <strong class="info-list__label">მისამართი</strong>
+                <span class="info-list__value">დები იშხნელების ქ. 1, თბილისი</span>
+              </div>
+            </li>
+
+            <li class="info-list__item">
+              <span class="icon-circle icon-circle--small">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div>
+                <strong class="info-list__label">სამუშაო საათები</strong>
+                <span class="info-list__value">ყოველდღე, 10:00 – 21:00</span>
+                <span class="open-status" id="openStatus"></span>
+              </div>
+            </li>
+
+            <li class="info-list__item">
+              <span class="icon-circle icon-circle--small">
+                <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              </span>
+              <div>
+                <strong class="info-list__label">ტელეფონი</strong>
+                <a class="info-list__value" href="tel:+995555171112">555 17 11 12</a>
+              </div>
+            </li>
+          </ul>
+
+          <a class="btn" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/dir/?api=1&destination=41.7289784,44.7697906">
+            მარშრუტის ნახვა Google Maps-ში →
+          </a>
+        </div>
+
+        <!-- რუკა -->
+        <div class="map reveal">
+          <iframe
+            title="TN ატელიე რუკაზე"
+            src="https://maps.google.com/maps?q=41.7289784,44.7697906&hl=ka&z=16&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+
+          <a class="map__open" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/place/TN+ატელიე/@41.7289784,44.7697906,17z/data=!4m6!3m5!1s0x404473c16a6b805f:0xe99da31a104d6c79!8m2!3d41.7289784!4d44.7697906!16s%2Fg%2F11ypw9l_c5">
+            გახსნა Google Maps-ში ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ================================================================
+       ფუტერი
+       ================================================================ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="brand__mark brand__mark--small">TN</span>
+      <span>
+        © <span id="year"></span> TN ატელიე · დები იშხნელების ქ. 1, თბილისი · ყოველდღე 10:00–21:00
+      </span>
+    </div>
+  </footer>
+
+
+  <!-- ================================================================
+       სკრიპტები
+       ================================================================ -->
+  <script src="script.js" defer></script>
+
+</body>
+</html>

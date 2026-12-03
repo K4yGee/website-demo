@@ -1,0 +1,1210 @@
+/* ==========================================================================
+   TN ატელიე — სტილები
+   --------------------------------------------------------------------------
+   სარჩევი:
+     1. BASE        — ცვლადები, reset, ტიპოგრაფია
+     2. LAYOUT      — კონტეინერი, სექციები, ჰედერი, ფუტერი
+     3. COMPONENTS  — ღილაკები, ბარათები, რეიტინგი, ანიმაციები
+     4. SECTIONS    — მთავარი, სერვისები, ფასები, გალერეა, შეფასებები,
+                      ნაბიჯები, კონტაქტი, მისამართი
+   ========================================================================== */
+
+
+/* ##########################################################################
+   1. BASE
+   ########################################################################## */
+
+/* ==========================================================================
+   ცვლადები (Design tokens)
+   --------------------------------------------------------------------------
+   ფერები აღებულია ბრენდიდან:
+     • სტიკერი  — ვერცხლისფერი ფონი, გრაფიტისფერი ტექსტი
+     • შეფუთვა — მწვანე და ოქროსფერი
+
+   Breakpoint-ები (CSS ცვლადი მედია-მოთხოვნაში ვერ გამოიყენება,
+   ამიტომ აქ მხოლოდ ჩანაწერია):
+     • 900px — ტაბლეტი
+     • 760px — მობილური
+   ========================================================================== */
+
+:root {
+  /* --- ფერები: მწვანე --- */
+  --green:        #5f8f4e;
+  --green-dark:   #2f4a2a;
+  --green-darker: #243a20;
+  --green-soft:   #eef4e9;
+
+  /* --- ფერები: ოქროსფერი --- */
+  --gold:         #b8913f;
+  --gold-light:   #d9b768;
+  --gold-faint:   rgba(184, 145, 63, 0.35);
+
+  /* --- ფერები: ნეიტრალური --- */
+  --silver:       #e6e5e8;
+  --ink:          #3a3a40;
+  --ink-soft:     #6b6b73;
+  --paper:        #fbfaf7;
+  --white:        #ffffff;
+  --danger:       #b0503f;
+
+  /* --- შრიფტები --- */
+  --font-serif:       "Noto Serif Georgian", Georgia, serif;
+  --font-sans:        "Noto Sans Georgian", system-ui, sans-serif;
+  --font-latin-serif: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* --- ზომები --- */
+  --container-width: 1120px;
+  --container-narrow: 780px;
+  --header-height: 72px;
+  --radius: 16px;
+  --radius-pill: 999px;
+
+  /* --- ჩრდილები --- */
+  --shadow:       0 10px 30px rgba(47, 74, 42, 0.08);
+  --shadow-hover: 0 18px 40px rgba(47, 74, 42, 0.13);
+}
+
+/* ==========================================================================
+   Reset — ბრაუზერის ნაგულისხმევი სტილების გასწორება
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 8px);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+}
+
+/* მომხმარებლისთვის, ვისაც ანიმაციები გამორთული აქვს */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ==========================================================================
+   ტიპოგრაფია — სათაურები და ტექსტის კლასები
+   ========================================================================== */
+
+/* --- სათაურები --- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+
+h1 {
+  font-size: clamp(2rem, 4.4vw, 3.3rem);
+  margin-bottom: 1.2rem;
+}
+
+h1 em {
+  font-style: normal;
+  color: var(--gold);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+/* --- პატარა სათაური სექციის თავზე --- */
+.eyebrow {
+  margin-bottom: 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.eyebrow--light {
+  color: var(--gold-light);
+}
+
+/* --- დამხმარე ტექსტი --- */
+.lead {
+  max-width: 540px;
+  margin-bottom: 2rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.muted {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.muted-sm {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+
+/* ##########################################################################
+   2. LAYOUT
+   ########################################################################## */
+
+/* ==========================================================================
+   კონტეინერი — კონტენტის სიგანე და ცენტრირება
+   ========================================================================== */
+
+.container {
+  width: min(var(--container-width), 92%);
+  margin: 0 auto;
+}
+
+.container--narrow {
+  width: min(var(--container-narrow), 92%);
+}
+
+/* ==========================================================================
+   სექციები — საერთო დაშორებები, ფონები და სათაურის ბლოკი
+   ========================================================================== */
+
+.section {
+  padding: 100px 0;
+}
+
+/* ღია მწვანე ფონი (მონაცვლეობით, რომ სექციები ერთმანეთისგან გამოირჩეოდეს) */
+.section--tint {
+  background: var(--green-soft);
+}
+
+/* სექციის სათაურის ბლოკი */
+.section-head {
+  margin-bottom: 3.2rem;
+  text-align: center;
+}
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .section {
+    padding: 70px 0;
+  }
+}
+
+/* ==========================================================================
+   ჰედერი — ლოგო, მენიუ, მობილური მენიუს ღილაკი
+   ========================================================================== */
+
+/* --- ჰედერის კონტეინერი --- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+/* სქროლისას ემატება JS-ით (script.js → 1. ჰედერი) */
+.header.is-scrolled {
+  background: rgba(251, 250, 247, 0.92);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-height);
+}
+
+/* --- ლოგო --- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.brand__mark {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--silver);
+  color: var(--ink);
+  font-family: var(--font-latin-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.brand__mark--small {
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
+}
+
+.brand__text {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+/* --- მენიუს ბმულები --- */
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  font-size: 0.95rem;
+}
+
+.menu__link {
+  position: relative;
+}
+
+/* ოქროსფერი ხაზი hover-ზე */
+.menu__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transition: width 0.25s;
+}
+
+.menu__link:hover::after {
+  width: 100%;
+}
+
+/* --- მობილური მენიუს ღილაკი (☰) --- */
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 9px;
+  width: 22px;
+  height: 2px;
+  background: var(--ink);
+  transition: 0.3s;
+}
+
+.menu-toggle span:nth-child(1) { top: 13px; }
+.menu-toggle span:nth-child(2) { top: 19px; }
+.menu-toggle span:nth-child(3) { top: 25px; }
+
+/* ღილაკი გადაიქცევა ✕-ად (script.js → 1. ჰედერი) */
+.menu-toggle.is-open span:nth-child(1) { top: 19px; transform: rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { top: 19px; transform: rotate(-45deg); }
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .header {
+    background: rgba(251, 250, 247, 0.95);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    z-index: -1;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 2rem;
+    background: var(--paper);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-120%);
+    transition: transform 0.35s ease;
+  }
+
+  .menu.is-open {
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   ფუტერი
+   ========================================================================== */
+
+.footer {
+  padding: 1.5rem 0;
+  background: var(--green-darker);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  text-align: center;
+}
+
+
+/* ##########################################################################
+   3. COMPONENTS
+   ########################################################################## */
+
+/* ==========================================================================
+   ღილაკები
+   --------------------------------------------------------------------------
+   .btn               — მთავარი (მუქი მწვანე)
+   .btn--small        — პატარა ზომა (ჰედერში)
+   .btn--ghost        — გამჭვირვალე, მწვანე ჩარჩოთი (ღია ფონზე)
+   .btn--gold         — ოქროსფერი (მუქ ფონზე)
+   .btn--ghost-light  — გამჭვირვალე, თეთრი ჩარჩოთი (მუქ ფონზე)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border: 1.5px solid var(--green-dark);
+  border-radius: var(--radius-pill);
+  background: var(--green-dark);
+  color: var(--white);
+  font-weight: 500;
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  background: var(--green);
+}
+
+/* --- ზომა --- */
+.btn--small {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+/* --- ვარიანტები --- */
+.btn--ghost {
+  background: transparent;
+  color: var(--green-dark);
+}
+
+.btn--ghost:hover {
+  border-color: var(--green-dark);
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+.btn--gold {
+  border-color: var(--gold);
+  background: var(--gold);
+}
+
+.btn--gold:hover {
+  border-color: var(--gold-light);
+  background: var(--gold-light);
+  color: var(--green-dark);
+}
+
+.btn--ghost-light {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+}
+
+.btn--ghost-light:hover {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--green-dark);
+}
+
+/* ==========================================================================
+   ბარათები და მრგვალი იკონები
+   ========================================================================== */
+
+/* --- ბარათი --- */
+.card {
+  padding: 2rem 1.8rem;
+  border: 1px solid rgba(47, 74, 42, 0.06);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* --- მრგვალი იკონა (SVG ხაზოვანი იკონებისთვის) --- */
+.icon-circle {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--gold-faint);
+  border-radius: 50%;
+  background: var(--green-soft);
+}
+
+.icon-circle svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: var(--green-dark);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* პატარა ვერსია (მისამართის სიაში) */
+.icon-circle--small {
+  width: 44px;
+  height: 44px;
+  border: 0;
+}
+
+.icon-circle--small svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+}
+
+/* ==========================================================================
+   რეიტინგი — ვარსკვლავები და Google-ის რეიტინგის ნიშანი
+   ========================================================================== */
+
+/* --- ვარსკვლავები ★★★★★ --- */
+.stars {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.stars--large {
+  display: block;
+  font-size: 1.4rem;
+}
+
+/* --- რეიტინგის ნიშანი (hero-ში) --- */
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.2rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--gold-faint);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: var(--shadow);
+  font-size: 0.85rem;
+}
+
+/* ==========================================================================
+   ანიმაციები
+   --------------------------------------------------------------------------
+   .reveal  — ელემენტი ჩნდება სქროლისას (script.js → 2. ამატებს .is-visible)
+   float    — ლოგოს ნელი „ცურვა“
+   ========================================================================== */
+
+/* --- გამოჩენა სქროლისას --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* --- ცურვა --- */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.5deg);
+  }
+}
+
+/* ---------- ანიმაციების გამორთვა ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+
+/* ##########################################################################
+   4. SECTIONS
+   ########################################################################## */
+
+/* ==========================================================================
+   სექცია: მთავარი (Hero) — სათაური და TN ლოგო
+   ========================================================================== */
+
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 110px 0 70px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--green-soft) 0%, var(--paper) 60%);
+}
+
+/* დეკორატიული ფონის ლაქები (შეფუთვის ოქროსფერი ფოთლების მოტივი) */
+.hero__pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 40% 10% at 85% 15%, rgba(184, 145, 63, 0.18), transparent 70%),
+    radial-gradient(ellipse 12% 40% at 95% 70%, rgba(184, 145, 63, 0.14), transparent 70%),
+    radial-gradient(ellipse 35% 8% at 10% 90%, rgba(95, 143, 78, 0.18), transparent 70%);
+}
+
+.hero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   TN ლოგო (ბეჭედი) — SVG, სტიკერის მიხედვით
+   -------------------------------------------------------------------------- */
+
+.hero__seal {
+  display: flex;
+  justify-content: center;
+}
+
+.seal {
+  width: min(400px, 100%);
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(47, 74, 42, 0.15));
+  animation: float 6s ease-in-out infinite;
+}
+
+.seal__bg {
+  fill: var(--silver);
+}
+
+.seal__ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* რკალზე განთავსებული ტექსტი */
+.seal__arc {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  letter-spacing: 1px;
+  fill: var(--ink);
+}
+
+/* ტელეფონის ნომერი ქვედა რკალზე */
+.seal__phone {
+  font-family: var(--font-latin-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* ცენტრალური „TN“ */
+.seal__monogram {
+  font-family: var(--font-latin-serif);
+  font-size: 112px;
+  font-weight: 500;
+  letter-spacing: -4px;
+  fill: var(--ink);
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .hero__inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero__seal {
+    order: -1;
+  }
+
+  .seal {
+    width: min(260px, 70%);
+  }
+
+  .hero .lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+}
+
+/* ---------- ანიმაციების გამორთვა ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .seal {
+    animation: none;
+  }
+}
+
+/* ==========================================================================
+   სექცია: სერვისები — ბარათების ბადე
+   ========================================================================== */
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.services__grid .icon-circle {
+  margin-bottom: 1.2rem;
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   სექცია: ფასები — მენიუს სტილის სია წერტილოვანი ხაზით
+   ========================================================================== */
+
+.price-list {
+  padding: 1rem 2rem;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.price-list__item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.price-list__item:last-child {
+  border-bottom: 0;
+}
+
+/* მომსახურების სახელი */
+.price-list__name {
+  font-weight: 500;
+}
+
+/* დამატებითი ახსნა სახელის ქვეშ */
+.price-list__name small {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* წერტილოვანი ხაზი სახელსა და ფასს შორის */
+.price-list__dots {
+  flex: 1;
+  min-width: 20px;
+  border-bottom: 2px dotted rgba(184, 145, 63, 0.5);
+  transform: translateY(-5px);
+}
+
+.price-list__price {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--green-dark);
+  white-space: nowrap;
+}
+
+/* --- შენიშვნა სიის ქვეშ --- */
+.price-note {
+  margin-top: 2rem;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.price-note a {
+  border-bottom: 1.5px solid var(--gold);
+  font-weight: 600;
+  color: var(--green-dark);
+}
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .price-list {
+    padding: 0.5rem 1.2rem;
+  }
+
+  .price-list__item {
+    flex-wrap: wrap;
+  }
+
+  .price-list__name {
+    flex: 1;
+  }
+
+  .price-list__dots {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   სექცია: გალერეა — ფოტოების ბადე
+   --------------------------------------------------------------------------
+   .gallery__item--tall  — ორი რიგის სიმაღლე
+   .gallery__item--wide  — ორი სვეტის სიგანე
+   ========================================================================== */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 220px;
+  gap: 1rem;
+}
+
+.gallery__item {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--silver);
+}
+
+.gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery__item--tall {
+  grid-row: span 2;
+}
+
+.gallery__item--wide {
+  grid-column: span 2;
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+}
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .gallery {
+    grid-auto-rows: 140px;
+    gap: 0.6rem;
+  }
+}
+
+/* ==========================================================================
+   სექცია: შეფასებები — Google-ის მიმოხილვები
+   ========================================================================== */
+
+/* --- საერთო რეიტინგი (5,0 ★★★★★) --- */
+.rating-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  text-align: left;
+}
+
+.rating-summary__score {
+  font-family: var(--font-latin-serif);
+  font-size: 3.4rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--green-dark);
+}
+
+/* --- შეფასებების ბადე --- */
+.reviews__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* --- ერთი შეფასება --- */
+.review {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.8rem 1.5rem 1.5rem;
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+/* დეკორატიული ბრჭყალი კუთხეში */
+.review__quote-mark {
+  position: absolute;
+  top: 0.2rem;
+  right: 1.2rem;
+  font-family: var(--font-latin-serif);
+  font-size: 4rem;
+  line-height: 1;
+  color: rgba(184, 145, 63, 0.25);
+}
+
+.review__text {
+  flex: 1;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+/* შეფასება ტექსტის გარეშე (მხოლოდ ვარსკვლავები) */
+.review__text--empty {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ავტორი */
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.review__author small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--gold);
+}
+
+.review__avatar {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+/* --- ღილაკი ქვემოთ --- */
+.reviews__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .reviews__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ---------- მობილური ---------- */
+@media (max-width: 760px) {
+  .reviews__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   სექცია: როგორ ვმუშაობთ — 3 ნაბიჯი
+   ========================================================================== */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.steps__item {
+  padding: 1rem;
+  text-align: center;
+}
+
+.steps__item h3 {
+  margin-bottom: 0.4rem;
+}
+
+.steps__item p {
+  color: var(--ink-soft);
+}
+
+/* ნაბიჯის ნომერი წრეში */
+.steps__number {
+  display: inline-grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-latin-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* ==========================================================================
+   სექცია: კონტაქტი — მუქი მწვანე ზოლი დიდი ნომრით
+   ========================================================================== */
+
+.contact {
+  position: relative;
+  overflow: hidden;
+  background: var(--green-dark);
+  color: var(--white);
+  text-align: center;
+}
+
+/* ფონის რბილი ნათება გვერდებზე */
+.contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 30% 60% at 0% 50%, rgba(184, 145, 63, 0.2), transparent 70%),
+    radial-gradient(ellipse 30% 60% at 100% 50%, rgba(95, 143, 78, 0.35), transparent 70%);
+}
+
+.contact__inner {
+  position: relative;
+}
+
+.contact h2 {
+  color: var(--white);
+}
+
+/* დიდი ტელეფონის ნომერი */
+.contact__phone {
+  display: inline-block;
+  margin: 1.2rem 0 2rem;
+  font-family: var(--font-latin-serif);
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--gold-light);
+}
+
+.contact__phone:hover {
+  color: var(--white);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   სექცია: მისამართი — ინფორმაცია და Google რუკა
+   ========================================================================== */
+
+.location {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   ინფორმაციის სია (მისამართი, საათები, ტელეფონი)
+   -------------------------------------------------------------------------- */
+
+.info-list {
+  display: grid;
+  gap: 1.3rem;
+  margin: 1.8rem 0 2rem;
+}
+
+.info-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.info-list__label {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--green-dark);
+}
+
+.info-list__value {
+  display: block;
+  color: var(--ink-soft);
+}
+
+a.info-list__value:hover {
+  color: var(--gold);
+}
+
+/* „ახლა ღიაა / დაკეტილია“ (script.js → 3.) */
+.open-status {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.open-status.is-open {
+  color: var(--green);
+}
+
+.open-status.is-closed {
+  color: var(--danger);
+}
+
+/* --------------------------------------------------------------------------
+   რუკა
+   -------------------------------------------------------------------------- */
+
+.map {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 6px solid var(--white);
+  border-radius: var(--radius);
+  background: var(--silver);
+  box-shadow: var(--shadow);
+}
+
+.map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* „გახსნა Google Maps-ში“ ღილაკი რუკის კუთხეში */
+.map__open {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--green-dark);
+}
+
+.map__open:hover {
+  background: var(--green-dark);
+  color: var(--white);
+}
+
+/* ---------- ტაბლეტი ---------- */
+@media (max-width: 900px) {
+  .location {
+    grid-template-columns: 1fr;
+  }
+}
